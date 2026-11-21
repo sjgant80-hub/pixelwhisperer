@@ -16,6 +16,11 @@ jobs:
           git clone --depth 1 --branch v0.6 https://github.com/sjgant80-hub/witness.git /tmp/witness
           node /tmp/witness/witness.mjs mutate kernel.mjs --timeout 60000 --cap 400 --test node --test kernel.test.mjs | tee verdict.txt
           grep -q '"clean": true' verdict.txt || { echo "::error::mutants survived — the gate is not clean"; exit 1; }
+      - name: the estate genome cell (genome/cell.mjs) - its judge is the sealed-card reader; every mutant killed, never throws
+        run: |
+          node --test genome.test.mjs
+          node .witness/witness.mjs mutate genome/cell.mjs --timeout 60000 --cap 100000 --test node --test genome.test.mjs
+          for f in judge inLane health; do node .witness/witness.mjs fuzz genome/cell.mjs "$f"; done
       - name: page fixpoint — the live page IS the author's gated kernel
         run: |
           node make-page.mjs

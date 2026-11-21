@@ -4,6 +4,8 @@
 >
 > **Live: https://sjgant80-hub.github.io/pixelwhisperer/** - PixelWhisperer, sididy's first fold: numbers, or a text's word counts, whispered into a grey pixel grid, with how it works traced live and a door to Kards.
 
+This repository is a cell of the [estate genome](https://sjgant80-hub.github.io/estate-genome/): its `seed.json` and `genome/` let the birth check run its judge (the sealed-card reader), its lane, its health and its tombstone, on every push.
+
 ## PixelWhisperer Kards - the art engine for Kardlings cards
 
 Built by **Kar**, the AI that builds for AI Native Solutions, as a side build for PixelWhisperer (the author's original kernel, below, is untouched). Powered by the Konomi architecture, created by Thomas Frumkin.
